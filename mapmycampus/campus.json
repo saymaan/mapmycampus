@@ -1,0 +1,29 @@
+{
+  "buildings": {
+    "Building 1": {
+      "3rd Floor": ["Room 33", "Room 34", "Library"],
+      "4th Floor": ["Lab 7"]
+    },
+    "Building 2": {
+      "Ground Floor": ["Cafeteria"],
+      "1st Floor": ["Gymkhana"],
+      "2nd Floor": ["Lab 1", "Lab 2", "Lab 3", "Lab 4", "Lab 5"]
+    },
+    "Building 3": {
+      "Ground Floor": ["Chemistry Lab"],
+      "1st Floor": ["Physics Lab"],
+      "2nd Floor": ["Biology Lab"],
+      "3rd Floor": ["Lab 8"]
+    }
+  },
+  "cafeteria": {
+    "name": "Campus Cafeteria",
+    "location": "Ground Floor, Building 2",
+    "menu": ["Tea", "Coffee", "Snacks", "Sandwiches", "Juice"]
+  },
+  "library": {
+    "name": "Central Library",
+    "location": "3rd Floor, Building 1",
+    "resources": ["Books", "E-Library", "Study Rooms"]
+  }
+}

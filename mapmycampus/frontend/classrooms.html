@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Classrooms | MapMyCampus</title>
+  <link rel="stylesheet" href="home-style.css"> <!-- reuse home styles -->
+  <style>
+    .list { margin: 24px auto; max-width: 900px; }
+    .list h2 { text-align:center; margin-bottom: 12px; }
+    .room-list { list-style: none; padding: 0; margin: 0; }
+    .room-item { background:#fff; margin:8px 0; padding:12px; border-radius:8px; border-left:4px solid #2563eb; }
+    .back { display:inline-block; margin: 12px; text-decoration:none; color:#2563eb; }
+    .filter { width:100%; padding:10px; margin:12px 0; border-radius:6px; border:1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <h1>🎓 MapMyCampus</h1>
+    <a class="back" href="home.html">← Back to Home</a>
+  </header>
+
+  <main class="list">
+    <h2>All Rooms & Labs</h2>
+
+    <input id="filterBox" class="filter" placeholder="Filter by name (e.g. Lab 3, Room 33, Library)" />
+
+    <ul id="roomList" class="room-list"></ul>
+  </main>
+
+<script>
+  // Fetch campus map and display every room grouped by building/floor
+  async function loadRooms() {
+    const ul = document.getElementById('roomList');
+    ul.innerHTML = 'Loading…';
+
+    try {
+      const res = await fetch('http://127.0.0.1:5000/map');
+      if (!res.ok) throw new Error('Map not available');
+      const map = await res.json();
+
+      ul.innerHTML = ''; // clear
+      // Flatten and create items
+      for (const [building, floors] of Object.entries(map)) {
+        const buildingNode = document.createElement('li');
+        buildingNode.innerHTML = `<h3 style="margin:8px 0">${building}</h3>`;
+        const group = document.createElement('div');
+
+        for (const [floor, rooms] of Object.entries(floors)) {
+          rooms.forEach(room => {
+            const item = document.createElement('div');
+            item.className = 'room-item';
+            item.textContent = `${room} — ${building} (${floor})`;
+            group.appendChild(item);
+          });
+        }
+
+        buildingNode.appendChild(group);
+        ul.appendChild(buildingNode);
+      }
+    } catch (err) {
+      ul.innerHTML = '<li class="room-item">Unable to load campus map. Make sure backend is running.</li>';
+      console.error(err);
+    }
+  }
+
+  // Filter UI
+  document.getElementById('filterBox').addEventListener('input', function() {
+    const q = this.value.trim().toLowerCase();
+    document.querySelectorAll('.room-item').forEach(el => {
+      el.style.display = (q === '' || el.textContent.toLowerCase().includes(q)) ? '' : 'none';
+    });
+  });
+
+  // load on ready
+  loadRooms();
+</script>
+</body>
+</html>

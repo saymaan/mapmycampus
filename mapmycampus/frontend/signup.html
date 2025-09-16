@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MapMyCampus - Signup</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="form-card">
+      <h2>✨ MapMyCampus</h2>
+      <p class="subtitle">Create your account</p>
+      <form id="signupForm">
+        <div class="input-group">
+          <input type="email" id="signupEmail" placeholder="Enter Email" required>
+        </div>
+        <div class="input-group">
+          <input type="password" id="signupPassword" placeholder="Enter Password" required>
+        </div>
+        <button type="submit" class="btn">Sign Up</button>
+      </form>
+      <p class="switch-text">Already have an account? <a href="index.html">Login</a></p>
+    </div>
+  </div>
+  <script>
+document.getElementById("signupForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById("signupEmail").value;
+    const password = document.getElementById("signupPassword").value;
+
+    try {
+        const response = await fetch("http://127.0.0.1:5000/signup", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            alert("✅ Signup successful!");
+            localStorage.setItem('mmc_user_email', email);
+            window.location.href = "home.html";  // Redirect after signup
+        } else {
+            alert("❌ " + data.message);
+        }
+    } catch (err) {
+        alert("⚠️ Server error: " + err.message);
+    }
+    
+});
+</script>
+
+</body>
+</html>
